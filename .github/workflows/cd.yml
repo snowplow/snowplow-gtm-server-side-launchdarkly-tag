@@ -5,6 +5,9 @@ on:
     tags:
     - '*.*.*'
 
+permissions:
+  contents: read
+
 jobs:
   version:
     runs-on: ubuntu-22.04
@@ -42,6 +45,8 @@ jobs:
   release:
     needs: ["lint", "version"]
     runs-on: ubuntu-22.04
+    permissions:
+      contents: write
 
     steps:
     - name: Checkout code
